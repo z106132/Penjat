@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <script>
+    
+    var Paraula ='';
+       var Vida = 7;
+       var Incorrectes ='';
+       function Comprovar() {
+           var lletra = document.getElementById("Lletra").value;
+           lletra = lletra.toLowerCase();
+    switch (lletra) {
+        case "á":
+        case "à":
+        lletra = "a";
+    break;
+    
+        case "é":
+        case "è":
+        lletra = "e";
+    break;    
+        
+        case "í":
+        case "ï":
+        lletra = "i";
+    break;
+    
+        case "ó":
+        case "ò":
+        lletra = "o";
+    break;
+      
+        case "ú":
+        case "ü":
+        lletra = "u";
+    break;
+    
+        default:
+            break;
+    
+    }
+           if ((lletra >= "a") && (lletra <= "m")) {
+               window.alert("Encertat");
+               Paraula = Paraula+lletra+" ";
+               document.getElementById("Paraula").innerHTML = Paraula;
+            
+           }
+            else if ((lletra >= "n") && (lletra <= "z")) {
+               window.alert("Incorrecte");
+               Incorrectes = Incorrectes+lletra+" "; 
+               Vida = Vida-1;
+                    document.getElementById("Incorrectes").innerHTML = Incorrectes; 
+                    document.getElementById("Vida").innerHTML = Vida;                    
+        } else  window.alert("Caracter incorrecte")
+          if (Vida <=0) {
+              window.alert("Game Over"); }
+          else if (Paraula.length >= 14){
+                    window.alert("Win");}
+       }
+      </script>
+</head>
+  
+<body>
+    <h1>Prototipo Joc del penjat</h1>
+    <input type="text" id="Lletra" name="fname" maxlength="1">
+    <input type="button" onclick="Comprovar()" value="Comprovar">
+        <h2>Paraula</h2>
+            <div id="Paraula">_ _ _ _ _ _ _</div>
+            
+        <h2>Vides</h2>
+            <div id="Vida">7</div>
+            
+        <h2>Lletres</h2>
+            <div id="Incorrectes">_ _ _ _ _ _ _</div>
+            
+        <h3>Crèdits: <a href="https://penjat-github.netlify.app/">El joc del penjat en scratch</a></h3>            
+    
+    </body>
+</html>
